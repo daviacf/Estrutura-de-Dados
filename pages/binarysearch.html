@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jogo de adivinhação que ensina o algoritmo de busca binária.">
+    <title>Busca Binária</title>
+    <link rel="icon" type="image/png" href="../assets/icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="icon" type="image/x-icon" href="../assets/icon.png">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
-    <title>Busca Binária</title>
     <link rel="stylesheet" href="../styles/global.css">
     <link rel="stylesheet" href="../styles/binarysearch.css">
 </head>
@@ -16,153 +17,86 @@
 <body>
 
     <header class="header">
-        <a href="../index.html"><img src="../assets/Logo-upe-site.png" alt="Logo UPE" width="100"></a>
-        <!-- <div class="title">Bem-vindo ao site oficial!</div> -->
-        <nav class="nav-link">
+        <a href="../index.html"><img src="../assets/Logo-upe-site.png" alt="Logo UPE" width="112" height="50"></a>
+        <nav class="nav-link" aria-label="Principal">
             <a href="../index.html">Início</a>
-            <a href="#">Busca Binária</a>
+            <a href="./binarysearch.html" aria-current="page">Busca Binária</a>
             <a href="./torredehanoi.html">Torre de Hanoi</a>
             <a href="./campominado.html">Campo Minado</a>
         </nav>
     </header>
 
     <main>
-        <section>
-            <div class="game-container">
-                <h1>Jogo de Adivinhação</h1>
-                <p>Escolha sua dificuldade:</p>
-                <button onclick="startGame(1)">Fácil</button>
-                <button onclick="startGame(2)">Médio</button>
-                <button onclick="startGame(3)">Difícil</button>
-                <button onclick="startGame(4)">Impossível</button>
-                <br><br>
-                <div id="game-area" style="display: none;">
-                    <p id="message"></p>
-                    <form action="#">
-                    <input type="number" id="guess" placeholder="Escolha um número">
-                    <button onclick="makeGuess()">Adivinhar</button>
-                    </form>
-                    <p id="available-numbers"></p>
+        <section class="cartao">
+            <h1>Jogo de Adivinhação</h1>
+            <p>Escolha sua dificuldade:</p>
+            <div class="dificuldades" role="group" aria-label="Dificuldade">
+                <button type="button" data-dificuldade="facil" aria-pressed="false">Fácil</button>
+                <button type="button" data-dificuldade="medio" aria-pressed="false">Médio</button>
+                <button type="button" data-dificuldade="dificil" aria-pressed="false">Difícil</button>
+                <button type="button" data-dificuldade="impossivel" aria-pressed="false">Impossível</button>
+            </div>
+
+            <div id="game-area" hidden>
+                <p id="message" class="mensagem info" aria-live="polite"></p>
+
+                <div class="placar">
+                    <span>Tentativas restantes: <strong id="tentativas">0</strong></span>
+                    <span>Intervalo possível: <strong id="intervalo">1 – 100</strong></span>
+                    <span>Números possíveis: <strong id="possiveis">100</strong></span>
                 </div>
+
+                <form id="guess-form" class="form-palpite" novalidate>
+                    <label for="guess" class="visually-hidden">Seu palpite</label>
+                    <input type="number" id="guess" name="palpite" inputmode="numeric" step="1" placeholder="Escolha um número" autocomplete="off">
+                    <button type="submit" id="btn-palpite">Adivinhar</button>
+                    <button type="button" id="btn-dica" class="secundario" title="Mostra o meio do intervalo, que é o palpite da busca binária">💡 Dica</button>
+                </form>
+                <p id="erro-palpite" class="mensagem erro" role="alert"></p>
+
+                <!-- Visualização do espaço de busca: cada quadrado é um número -->
+                <div id="grade" class="grade" aria-hidden="true"></div>
+                <p class="legenda" aria-hidden="true">
+                    <span><span class="amostra possivel"></span>possível</span>
+                    <span><span class="amostra descartado"></span>descartado</span>
+                    <span><span class="amostra palpite"></span>palpite</span>
+                </p>
+
+                <h2 class="titulo-historico">Seus palpites</h2>
+                <ol id="historico" class="historico"></ol>
             </div>
         </section>
     </main>
-    <div class="spacer"></div>
+
     <footer>
         <p>
-            &copy; 2024 SI UPE Surubim. Contato: 
-            <a href="https://www.linkedin.com/in/daviacf/" target="_blank">@daviacf</a> 
-            <a href="https://www.linkedin.com/in/victorraphaelleite/" target="_blank">@victorraphaelmilk</a>
+            &copy; 2024 SI UPE Surubim. Contato:
+            <a href="https://www.linkedin.com/in/daviacf/" target="_blank" rel="noopener noreferrer">@daviacf</a>
+            <a href="https://www.linkedin.com/in/victorraphaelleite/" target="_blank" rel="noopener noreferrer">@victorraphaelmilk</a>
         </p>
     </footer>
 
-    <div id="winModal" class="modal hidden">
-        <div class="modal-content">
-            <h2>PARABÉNS, VOCÊ VENCEU!</h2>
-            <p id="finalMoves"></p>
-            <button id="closeModal" onclick="closeWinModal()">Fechar</button>
-        </div>
-    </div>
-    
+    <dialog id="winModal" class="modal vitoria" aria-labelledby="win-title">
+        <h2 id="win-title">PARABÉNS, VOCÊ VENCEU!</h2>
+        <p id="finalMoves"></p>
+        <p id="finalTip"></p>
+        <form method="dialog" class="modal-acoes">
+            <button type="button" class="jogar-novamente">Jogar novamente</button>
+            <button class="secundario">Fechar</button>
+        </form>
+    </dialog>
 
-    <div id="loseModal" class="modal hidden">
-        <div class="modal-content">
-            <h2>GAME OVER!</h2>
-            <p id="loseMessage"></p>
-            <button id="closeLoseModal" onclick="closeLoseModal()">Fechar</button>
-        </div>
-    </div>
-    
+    <dialog id="loseModal" class="modal derrota" aria-labelledby="lose-title">
+        <h2 id="lose-title">GAME OVER!</h2>
+        <p id="loseMessage"></p>
+        <p id="loseTip"></p>
+        <form method="dialog" class="modal-acoes">
+            <button type="button" class="jogar-novamente">Jogar novamente</button>
+            <button class="secundario">Fechar</button>
+        </form>
+    </dialog>
 
-    <script>
-        let randomNumber, attempts, maxAttempts, availableNumbers;
-
-        function startGame(difficulty) {
-            document.getElementById('game-area').style.display = 'block';
-            document.getElementById('message').innerText = '';
-            document.getElementById('available-numbers').innerText = '';
-
-            switch (difficulty) {
-                case 1: // Fácil
-                    maxAttempts = 100;
-                    availableNumbers = Array.from({ length: 100 }, (_, i) => i + 1);
-                    randomNumber = Math.floor(Math.random() * 100) + 1;
-                    break;
-                case 2: // Médio
-                    maxAttempts = 15;
-                    availableNumbers = Array.from({ length: 100 }, (_, i) => i + 1);
-                    randomNumber = Math.floor(Math.random() * 100) + 1;
-                    break;
-                case 3: // Difícil
-                    maxAttempts = 7;
-                    availableNumbers = Array.from({ length: 100 }, (_, i) => i + 1);
-                    randomNumber = Math.floor(Math.random() * 100) + 1;
-                    break;
-                case 4: // Impossível
-                    maxAttempts = 10; // Log2(1000) arredondado para cima é 10
-                    availableNumbers = Array.from({ length: 1000 }, (_, i) => i + 1);
-                    randomNumber = Math.floor(Math.random() * 1000) + 1;
-                    break;
-                default:
-                    maxAttempts = 1;
-            }
-            attempts = maxAttempts;
-            document.getElementById('message').innerText = `Você tem ${attempts} tentativas. Escolha um número de ${availableNumbers[0]} a ${availableNumbers[availableNumbers.length - 1]}.`;
-            updateAvailableNumbers();
-        }
-
-        function makeGuess() {
-            const guess = parseInt(document.getElementById('guess').value);
-            if (!guess || guess < availableNumbers[0] || guess > availableNumbers[availableNumbers.length - 1]) {
-                alert(`Por favor, insira um número válido entre ${availableNumbers[0]} e ${availableNumbers[availableNumbers.length - 1]}.`);
-                return;
-            }
-        
-            attempts--;
-            if (guess === randomNumber) {
-                document.getElementById('finalMoves').innerText = `Você acertou o número ${randomNumber} com ${maxAttempts - attempts} tentativas!`;
-                showWinModal();
-                document.getElementById('game-area').style.display = 'none';
-            } else if (attempts > 0) {
-                if (guess > randomNumber) {
-                    document.getElementById('message').innerText = `O número escolhido é muito alto. Você tem ${attempts} tentativas restantes.`;
-                    availableNumbers = availableNumbers.filter(num => num < guess);
-                } else {
-                    document.getElementById('message').innerText = `O número escolhido é muito baixo. Você tem ${attempts} tentativas restantes.`;
-                    availableNumbers = availableNumbers.filter(num => num > guess);
-                }
-                updateAvailableNumbers();
-            } else {
-                document.getElementById('loseMessage').innerText = `Você perdeu! O número correto era ${randomNumber}.`;
-                showLoseModal();
-                document.getElementById('game-area').style.display = 'none';
-            }
-        }
-        
-        function showWinModal() {
-            const modal = document.getElementById('winModal');
-            modal.classList.add('show', 'modal-win');
-        }
-        
-        function closeWinModal() {
-            const modal = document.getElementById('winModal');
-            modal.classList.remove('show', 'modal-win');
-        }
-        
-        function showLoseModal() {
-            const modal = document.getElementById('loseModal');
-            modal.classList.add('show', 'modal-lose');
-        }
-        
-        function closeLoseModal() {
-            const modal = document.getElementById('loseModal');
-            modal.classList.remove('show', 'modal-lose');
-        }    
-
-        function updateAvailableNumbers() {
-            document.getElementById('available-numbers').innerText = `Números disponíveis: [${availableNumbers.join(', ')}]`;
-        }
-    </script>
+    <script src="../scripts/binarysearch.js"></script>
 </body>
 
 </html>

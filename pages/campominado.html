@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Campo Minado interativo: aprenda como um tabuleiro é representado por uma matriz.">
+    <title>Campo Minado</title>
+    <link rel="icon" type="image/png" href="../assets/icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="icon" type="image/x-icon" href="../assets/icon.png">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
-    <title>Campo Minado</title>
     <link rel="stylesheet" href="../styles/global.css">
     <link rel="stylesheet" href="../styles/campominado.css">
 </head>
@@ -16,62 +17,90 @@
 <body>
 
     <header class="header">
-        <a href="../index.html"><img src="../assets/Logo-upe-site.png" alt="Logo UPE" width="100"></a>
-        <!-- <div class="title">Bem-vindo ao site oficial!</div> -->
-        <nav class="nav-link">
+        <a href="../index.html"><img src="../assets/Logo-upe-site.png" alt="Logo UPE" width="112" height="50"></a>
+        <nav class="nav-link" aria-label="Principal">
             <a href="../index.html">Início</a>
             <a href="./binarysearch.html">Busca Binária</a>
             <a href="./torredehanoi.html">Torre de Hanoi</a>
-            <a href="#">Campo Minado</a>
+            <a href="./campominado.html" aria-current="page">Campo Minado</a>
         </nav>
     </header>
 
     <main>
-        <section>
-            <div id="info">
-                <p>Linhas: <input id="x" class="numero" type="number" min="2" name="tamx"></p>
-                <p>Colunas: <input id="y" class="numero" type="number" min="2" name="tamy"></p>
-                <p>Nº de Bombas: <input id="bombas" class="numero" type="number" min="1" name="bombas"></p>
-                <p><input class="botao" type="button" name="novo" value="Novo Jogo" onclick='novoJogo(getElementById("x").value, getElementById("y").value, getElementById("bombas").value)'></p>
-                <p><input class="botao" type="button" name="mostrar" value="Mostrar" onclick="mostrar()"></p>
-                <p><input class="botao" type="button" name="restaurar" value="Restaurar" onclick="restaurar()"></p>
-            </div>
-        
+        <section class="cartao">
             <h1>Campo Minado</h1>
-        
-            <div id="campo"></div>
+            <p class="instrucoes">
+                Abra todas as células que não têm minas. Cada número indica quantas minas existem nas 8 células vizinhas.
+                Para marcar uma mina, clique com o botão direito ou ative o <strong>modo bandeira</strong>.
+            </p>
 
+            <form id="info" class="config" novalidate>
+                <label>Nível
+                    <select id="nivel">
+                        <option value="iniciante">Iniciante</option>
+                        <option value="intermediario">Intermediário</option>
+                        <option value="especialista">Especialista</option>
+                        <option value="personalizado">Personalizado</option>
+                    </select>
+                </label>
+                <label>Linhas
+                    <input id="x" class="numero" type="number" min="2" max="30" step="1" value="9" inputmode="numeric">
+                </label>
+                <label>Colunas
+                    <input id="y" class="numero" type="number" min="2" max="30" step="1" value="9" inputmode="numeric">
+                </label>
+                <label>Nº de Bombas
+                    <input id="bombas" class="numero" type="number" min="1" step="1" value="10" inputmode="numeric">
+                </label>
+                <button type="submit">Novo Jogo</button>
+            </form>
+
+            <p id="mensagem" class="mensagem" role="status"></p>
+
+            <div class="painel">
+                <span class="indicador" title="Bombas restantes (bombas menos bandeiras)">💣 <strong id="contador-bombas">10</strong></span>
+                <button type="button" id="modo-bandeira" class="secundario" aria-pressed="false">🚩 Modo bandeira</button>
+                <button type="button" id="mostrar" class="secundario" aria-pressed="false">Mostrar matriz</button>
+                <span class="indicador" title="Tempo de jogo">⏱ <strong id="tempo">0</strong> s</span>
+            </div>
+
+            <div id="campo" class="campo"></div>
+
+            <p class="atalhos">Teclado: <kbd>Enter</kbd> abre a célula selecionada e <kbd>F</kbd> coloca ou tira a bandeira.</p>
         </section>
     </main>
-    <div class="spacer"></div>
+
     <footer>
         <p>
-            &copy; 2024 SI UPE Surubim. Contato: 
-            <a href="https://www.linkedin.com/in/daviacf/" target="_blank">@daviacf</a> 
-            <a href="https://www.linkedin.com/in/victorraphaelleite/" target="_blank">@victorraphaelmilk</a>
+            &copy; 2024 SI UPE Surubim. Contato:
+            <a href="https://www.linkedin.com/in/daviacf/" target="_blank" rel="noopener noreferrer">@daviacf</a>
+            <a href="https://www.linkedin.com/in/victorraphaelleite/" target="_blank" rel="noopener noreferrer">@victorraphaelmilk</a>
         </p>
     </footer>
 
     <!-- Modal de Vitória -->
-    <div id="modal-vitoria" class="modal">
-        <div class="modal-content">
-            <h2>🎉 Parabéns!</h2>
-            <p>Você venceu o jogo!</p>
-            <button onclick="fecharModal('modal-vitoria')">Fechar</button>
-        </div>
-    </div>
+    <dialog id="modal-vitoria" class="modal vitoria" aria-labelledby="titulo-vitoria">
+        <h2 id="titulo-vitoria">🎉 Parabéns!</h2>
+        <p>Você venceu o jogo!</p>
+        <p id="detalhe-vitoria"></p>
+        <form method="dialog" class="modal-acoes">
+            <button type="button" class="jogar-novamente">Jogar novamente</button>
+            <button class="secundario">Fechar</button>
+        </form>
+    </dialog>
 
     <!-- Modal de Derrota -->
-    <div id="modal-derrota" class="modal">
-        <div class="modal-content">
-            <h2>😢 Que pena...</h2>
-            <p>Você perdeu o jogo. Tente novamente!</p>
-            <button onclick="fecharModal('modal-derrota')">Fechar</button>
-        </div>
-    </div>
+    <dialog id="modal-derrota" class="modal derrota" aria-labelledby="titulo-derrota">
+        <h2 id="titulo-derrota">😢 Que pena...</h2>
+        <p>Você perdeu o jogo. Tente novamente!</p>
+        <p id="detalhe-derrota"></p>
+        <form method="dialog" class="modal-acoes">
+            <button type="button" class="jogar-novamente">Jogar novamente</button>
+            <button class="secundario">Fechar</button>
+        </form>
+    </dialog>
 
-
-    <script type="text/javascript" src="../scripts/campominado.js"></script>
+    <script src="../scripts/campominado.js"></script>
 
 </body>
 

@@ -1,26 +1,25 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jogos educativos para aprender estruturas de dados: busca binária, pilhas (Torre de Hanoi) e matrizes (Campo Minado).">
+    <title>Estruturas de Dados</title>
+    <link rel="icon" type="image/png" href="./assets/icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="icon" type="image/x-icon" href="./assets/icon.png">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
-    <title>Estruturas de Dados</title>
     <link rel="stylesheet" href="./styles/global.css">
     <link rel="stylesheet" href="./styles/index.css">
-
 </head>
 
 <body>
 
     <header class="header">
-        <a href="#"><img src="./assets/Logo-upe-site.png" alt="Logo UPE" width="100"></a>
-        <!-- <div class="title">Bem-vindo ao site oficial!</div> -->
-        <nav class="nav-link">
-            <a href="#">Início</a>
+        <a href="./index.html"><img src="./assets/Logo-upe-site.png" alt="Logo UPE" width="112" height="50"></a>
+        <nav class="nav-link" aria-label="Principal">
+            <a href="./index.html" aria-current="page">Início</a>
             <a href="./pages/binarysearch.html">Busca Binária</a>
             <a href="./pages/torredehanoi.html">Torre de Hanoi</a>
             <a href="./pages/campominado.html">Campo Minado</a>
@@ -28,72 +27,73 @@
     </header>
 
     <main>
-        <section>
+        <section class="intro">
             <h1 class="h1">Jogos Estruturados</h1>
+            <p class="subtitulo">Três jogos clássicos para aprender, na prática, como funcionam algumas estruturas de dados e algoritmos.</p>
             <hr>
             <h2>Navegação</h2>
-            <nav data-mdb-sidenav-init class="sidenav" data-mdb-right="true">
+            <nav class="sumario" aria-label="Jogos desta página">
                 <ul>
-                    <li><a href="#binarysearch">Busca Binária</a></li>
-                    <li><a href="#torredehanoi">Torre de Hanoi</a></li>
-                    <li><a href="#campominado">Campo Minado</a></li>
+                    <li><a href="#binarysearch">🔢 Busca Binária</a></li>
+                    <li><a href="#torredehanoi">🗼 Torre de Hanoi</a></li>
+                    <li><a href="#campominado">💣 Campo Minado</a></li>
                 </ul>
             </nav>
         </section>
 
-        <section id="binarysearch">
-            <h2>Advinhação com Busca Binária</h2>
-            <p>Busca Binária é um jogo de adivinhação baseado em um algoritmo eficiente, onde o jogador tenta adivinhar um número escolhido pelo computador entre 1 e 100.</p>
-            
+        <section id="binarysearch" class="jogo">
+            <h2>Adivinhação com Busca Binária</h2>
+            <p>Busca Binária é um jogo de adivinhação baseado em um algoritmo eficiente, onde o jogador tenta adivinhar um número escolhido pelo computador entre 1 e 100 (ou entre 1 e 1000 no modo Impossível).</p>
+
             <details>
                 <summary>O que é a Busca Binária?</summary>
-                <p>A Busca Binária é um algoritmo utilizado para encontrar um elemento em uma lista ordenada, dividindo repetidamente o espaço de busca ao meio. 
+                <p>A Busca Binária é um algoritmo utilizado para encontrar um elemento em uma lista ordenada, dividindo repetidamente o espaço de busca ao meio.
                    O princípio é simples: a cada tentativa, descarta-se metade dos números com base na comparação.</p>
-                <p>É amplamente usado devido à sua eficiência, com complexidade \(O(\log n)\), o que significa que reduz rapidamente o número de possibilidades.</p>
+                <p>É amplamente usado devido à sua eficiência, com complexidade <em>O(log n)</em>, o que significa que reduz rapidamente o número de possibilidades.</p>
             </details>
-            
+
             <details>
-                <summary>Como funciona o jogo de Advinhação?</summary>
-                <p>O jogo aplica o conceito de Busca Binária em um cenário prático. O computador escolhe um número aleatório entre 1 e 100, e o jogador tenta adivinhá-lo. 
+                <summary>Como funciona o jogo de Adivinhação?</summary>
+                <p>O jogo aplica o conceito de Busca Binária em um cenário prático. O computador escolhe um número aleatório e o jogador tenta adivinhá-lo.
                    A cada tentativa, o jogo informa se o número é maior ou menor, ajudando o jogador a restringir a busca.</p>
             </details>
-            
+
             <details>
                 <summary>Regras do jogo</summary>
                 <ul>
-                    <li><b>Escolha do nível:</b> O jogador começa selecionando um nível de dificuldade que define o número de tentativas:</li>
-                    <ul>
-                        <li>Fácil: 100 tentativas.</li>
-                        <li>Médio: 15 tentativas.</li>
-                        <li>Difícil: 7 tentativas.</li>
-                        <li>Impossivel: 10 tentativas (1 a 1000).</li>
-                    </ul>
-                    <li><b>Escolha do número:</b> O computador gera um número entre 1 e 100.</li>
+                    <li><b>Escolha do nível:</b> O jogador começa selecionando um nível de dificuldade que define o número de tentativas:
+                        <ul>
+                            <li>Fácil: 100 tentativas.</li>
+                            <li>Médio: 15 tentativas.</li>
+                            <li>Difícil: 7 tentativas.</li>
+                            <li>Impossível: 10 tentativas (números de 1 a 1000).</li>
+                        </ul>
+                    </li>
+                    <li><b>Escolha do número:</b> O computador gera um número entre 1 e 100 (ou entre 1 e 1000 no Impossível).</li>
                     <li><b>Dicas:</b> Após cada palpite, o jogo informa se o número é maior ou menor.</li>
-                    <li><b>Condições de vitória ou derrota:</b></li>
-                    <ul>
-                        <li>O jogador vence se adivinhar o número antes que as tentativas se esgotem.</li>
-                        <li>O jogador perde se não acertar dentro do número de tentativas disponíveis.</li>
-                    </ul>
+                    <li><b>Condições de vitória ou derrota:</b>
+                        <ul>
+                            <li>O jogador vence se adivinhar o número antes que as tentativas se esgotem.</li>
+                            <li>O jogador perde se não acertar dentro do número de tentativas disponíveis.</li>
+                        </ul>
+                    </li>
                 </ul>
             </details>
-            
+
             <details>
                 <summary>Por que usar a Busca Binária?</summary>
-                <p>A Busca Binária torna o jogo mais eficiente, pois utiliza lógica para minimizar o número de tentativas. Em vez de chutar aleatoriamente, 
+                <p>A Busca Binária torna o jogo mais eficiente, pois utiliza lógica para minimizar o número de tentativas. Em vez de chutar aleatoriamente,
                    o jogador pode seguir uma estratégia de divisão ao meio, o que é muito mais rápido e eficaz.</p>
+                <p>Chutando sempre o meio do intervalo, bastam no máximo <strong>7 tentativas</strong> para 100 números e <strong>10 tentativas</strong> para 1000 números.</p>
             </details>
-        </section>
-        
 
-        <section>
-            <button><a href="./pages/binarysearch.html">Jogar</a></button>
+            <a class="btn" href="./pages/binarysearch.html">Jogar</a>
         </section>
-        
-        <section id="torredehanoi">
+
+        <section id="torredehanoi" class="jogo">
             <h2>Torre de Hanoi</h2>
             <p>A Torre de Hanoi é um jogo matemático que utiliza uma estrutura lógica semelhante à pilha para resolver o problema de movimentação de discos entre hastes.</p>
-            
+
             <details>
                 <summary>O que é uma pilha?</summary>
                 <p>Uma pilha é uma estrutura de dados linear que segue o princípio LIFO (Last In, First Out), ou seja, o último elemento a entrar é o primeiro a sair.</p>
@@ -105,7 +105,7 @@
                 </ul>
                 <p>Pilhas são amplamente usadas em algoritmos, incluindo o jogo Torre de Hanoi, devido à sua capacidade de organizar e gerenciar dados de forma controlada.</p>
             </details>
-            
+
             <details>
                 <summary>O que é a Torre de Hanoi?</summary>
                 <p>A Torre de Hanoi é um quebra-cabeça matemático onde o objetivo é mover uma pilha de discos de uma haste para outra, seguindo regras específicas:</p>
@@ -114,9 +114,9 @@
                     <li>Um disco maior nunca pode ser colocado sobre um disco menor.</li>
                     <li>É permitido usar uma haste auxiliar temporariamente.</li>
                 </ul>
-                <p>O desafio é resolver o problema no menor número possível de movimentos, que é dado pela fórmula <strong>2^n-1</strong> onde <strong>n</strong> é o número de discos.</p>
+                <p>O desafio é resolver o problema no menor número possível de movimentos, que é dado pela fórmula <strong>2<sup>n</sup> − 1</strong>, onde <strong>n</strong> é o número de discos (com 5 discos, 31 movimentos).</p>
             </details>
-            
+
             <details>
                 <summary>Como a Torre de Hanoi se relaciona com pilhas?</summary>
                 <p>O jogo Torre de Hanoi pode ser modelado utilizando pilhas para representar as hastes:</p>
@@ -127,26 +127,23 @@
                 </ul>
                 <p>Ao implementar a Torre de Hanoi em programação, usar pilhas ajuda a organizar os discos e simplificar a lógica do algoritmo.</p>
             </details>
-        </section>
-        
 
-        <section>
-            <button><a href="./pages/torredehanoi.html">Jogar</a></button>
+            <a class="btn" href="./pages/torredehanoi.html">Jogar</a>
         </section>
 
-        <section id="campominado">
+        <section id="campominado" class="jogo">
             <h2>Campo Minado</h2>
-            <p>O Campo Minado é um jogo que utiliza lógica e estratégia para evitar células que contenham minas escondidas. 
+            <p>O Campo Minado é um jogo que utiliza lógica e estratégia para evitar células que contenham minas escondidas.
                O tabuleiro do jogo pode ser representado internamente por uma matriz.</p>
             <details>
                 <summary>O que é uma matriz?</summary>
-                <p>Uma matriz é uma estrutura de dados bidimensional organizada em linhas e colunas. Cada posição, chamada de célula, 
-                   é identificada por índices que representam sua linha e coluna. É amplamente usada para representar dados organizados, 
+                <p>Uma matriz é uma estrutura de dados bidimensional organizada em linhas e colunas. Cada posição, chamada de célula,
+                   é identificada por índices que representam sua linha e coluna. É amplamente usada para representar dados organizados,
                    como tabelas ou tabuleiros de jogos.</p>
             </details>
             <details>
                 <summary>O que é o Campo Minado?</summary>
-                <p>O Campo Minado é um jogo onde o jogador deve revelar células de um tabuleiro sem acertar as minas escondidas. 
+                <p>O Campo Minado é um jogo onde o jogador deve revelar células de um tabuleiro sem acertar as minas escondidas.
                    Algumas células contêm números que indicam quantas minas estão nas células vizinhas, ajudando o jogador a deduzir a localização das minas.</p>
             </details>
             <details>
@@ -161,24 +158,22 @@
                             <li>Um valor vazio para células seguras.</li>
                         </ul>
                     </li>
-                    <li>O cálculo dos números em cada célula baseia-se nas células ao redor (vizinhaça 8-direcional).</li>
+                    <li>O cálculo dos números em cada célula baseia-se nas células ao redor (vizinhança 8-direcional).</li>
+                    <li>Ao clicar em uma célula vazia, o jogo abre automaticamente as vizinhas usando uma <b>fila</b> (busca em largura).</li>
                 </ul>
                 <p>Portanto, o Campo Minado é um exemplo prático do uso de matrizes na resolução de problemas e na criação de jogos interativos.</p>
             </details>
-        </section>
-        
 
-        <section>
-            <button><a href="./pages/campominado.html">Jogar</a></button>
+            <a class="btn" href="./pages/campominado.html">Jogar</a>
         </section>
 
     </main>
-    <div class="spacer"></div>
+
     <footer>
         <p>
-            &copy; 2024 SI UPE Surubim. Contato: 
-            <a href="https://www.linkedin.com/in/daviacf/" target="_blank">@daviacf</a> 
-            <a href="https://www.linkedin.com/in/victorraphaelleite/" target="_blank">@victorraphaelmilk</a>
+            &copy; 2024 SI UPE Surubim. Contato:
+            <a href="https://www.linkedin.com/in/daviacf/" target="_blank" rel="noopener noreferrer">@daviacf</a>
+            <a href="https://www.linkedin.com/in/victorraphaelleite/" target="_blank" rel="noopener noreferrer">@victorraphaelmilk</a>
         </p>
     </footer>
 

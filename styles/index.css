@@ -1,0 +1,90 @@
+/* Estilos específicos da página inicial */
+
+.intro {
+    text-align: center;
+}
+
+.subtitulo {
+    max-width: 700px;
+    margin: 0 auto 10px;
+    color: var(--cor-texto-suave);
+}
+
+/* Atalhos para as seções de cada jogo */
+.sumario ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 0;
+}
+
+.sumario a {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 2px solid var(--cor-primaria);
+    border-radius: 999px;
+    background: white;
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.sumario a:hover {
+    background: var(--cor-primaria);
+    color: white;
+}
+
+/* Cartão de cada jogo */
+.jogo {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px 24px;
+    background: white;
+    border-radius: var(--raio);
+    box-shadow: var(--sombra-cartao);
+    scroll-margin-top: 20px;
+}
+
+.jogo h2 {
+    margin-top: 0;
+}
+
+.jogo details {
+    padding: 10px 0;
+    border-bottom: 1px solid #e3e3ea;
+}
+
+.jogo summary {
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--cor-primaria-escura);
+}
+
+.jogo summary:hover {
+    color: var(--cor-destaque);
+}
+
+.jogo details[open] summary {
+    margin-bottom: 8px;
+}
+
+.jogo details ul {
+    list-style: disc;
+}
+
+.jogo details ul ul {
+    list-style: circle;
+    margin: 5px 0;
+}
+
+.jogo .btn {
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+    .jogo {
+        margin: 20px auto;
+        padding: 15px;
+    }
+}

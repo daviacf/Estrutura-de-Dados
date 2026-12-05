@@ -1,99 +1,207 @@
-section {
-    background: white;
-    border-radius: 10px;
-    padding: 15px;
-    width: 90%;
-    max-width: 500px;
-    margin: 20px auto;
-    box-shadow: 5px 5px 0px black;
+/* Estilos do jogo de adivinhação (Busca Binária) */
+
+.cartao {
+    max-width: 700px;
 }
 
-@media (min-width: 768px) {
-    section {
-        padding: 20px;
-        width: 80%;
-        box-shadow: 8px 8px 0px black;
-    }
-}
-
-@media (min-width: 1024px) {
-    section {
-        padding: 25px;
-        width: 60%;
-        max-width: 700px;
-        box-shadow: 10px 10px 0px black;
-    }
-}
-
-/* Estilização do modal */
-.modal {
+.dificuldades {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+/* Destaca a dificuldade escolhida */
+.dificuldades button[aria-pressed="true"] {
+    background-color: var(--cor-destaque);
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
+}
+
+.placar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 20px;
+    margin: 10px 0 15px;
+    font-size: 1rem;
+}
+
+.form-palpite {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.form-palpite input {
+    width: 190px;
+    padding: 10px 12px;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 1.1rem; /* >= 16px evita o zoom automático no iPhone */
+}
+
+.form-palpite input:focus {
+    border-color: var(--cor-primaria);
+}
+
+.form-palpite input:disabled {
+    background: #f2f2f2;
+}
+
+#erro-palpite {
+    min-height: 1.4em;
+    margin: 6px 0 0;
+    font-size: 1rem;
+}
+
+/* ---------- Grade com o espaço de busca ---------- */
+.grade {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+    max-width: 420px;
+    margin: 16px auto 8px;
+}
+
+.grade span {
+    display: flex;
     align-items: center;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.8);
-    z-index: 1000;
-    visibility: hidden;
-    opacity: 0;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-}
-
-.modal-content {
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    text-align: center;
-    max-width: 400px;
-    width: 90%;
-}
-
-.modal h2 {
-    margin-bottom: 15px;
-    font-family: 'Cinzel', serif;
-    color: #333;
-}
-
-.modal p {
-    font-family: 'Inter', sans-serif;
-    color: #666;
-}
-
-.modal button {
-    margin-top: 15px;
-    padding: 10px 20px;
-    background: #007bff;
-    color: white;
-    border: none;
+    justify-content: center;
+    aspect-ratio: 1;
     border-radius: 4px;
-    cursor: pointer;
-    font-family: 'Inter', sans-serif;
-    font-size: 16px;
+    background: #aed6f1;
+    color: #154360;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s;
 }
 
-.modal button:hover {
-    background: #0056b3;
+/* Modo Impossível: 1000 quadradinhos sem número */
+.grade.compacta {
+    grid-template-columns: repeat(40, 1fr);
+    gap: 1px;
+    max-width: 480px;
 }
 
-/* Exibir modal */
-.modal.show {
-    visibility: visible;
-    opacity: 1;
+.grade.compacta span {
+    border-radius: 1px;
+    background: #5dade2;
+    font-size: 0;
 }
 
-/* Modal de Vitória */
-.modal.modal-win .modal-content {
-    background: #d4edda; /* Verde claro */
-    border: 1px solid #c3e6cb;
-    color: #155724; /* Verde escuro */
+.grade span.descartado {
+    background: #ececec;
+    color: #b5b5b5;
 }
 
-/* Modal de Derrota */
-.modal.modal-lose .modal-content {
-    background: #f8d7da; /* Vermelho claro */
-    border: 1px solid #f5c6cb;
-    color: #721c24; /* Vermelho escuro */
+.grade span.meio {
+    background: #8e44ad;
+    color: white;
+}
+
+.grade span.palpite {
+    background: var(--cor-destaque);
+    color: white;
+}
+
+.grade span.alvo {
+    background: var(--cor-sucesso);
+    color: white;
+}
+
+.legenda {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 16px;
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--cor-texto-suave);
+}
+
+.amostra {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 5px;
+    border-radius: 3px;
+    vertical-align: -2px;
+}
+
+.amostra.possivel {
+    background: #aed6f1;
+    border: 1px solid #85c1e9;
+}
+
+.grade.compacta + .legenda .amostra.possivel {
+    background: #5dade2;
+}
+
+.amostra.descartado {
+    background: #ececec;
+    border: 1px solid #ccc;
+}
+
+.amostra.palpite {
+    background: var(--cor-destaque);
+}
+
+/* ---------- Histórico de palpites ---------- */
+.titulo-historico {
+    margin: 20px 0 8px;
+    font-size: 1.1rem;
+}
+
+.titulo-historico:has(+ .historico:empty) {
+    display: none;
+}
+
+.historico {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.historico li {
+    margin: 0;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.historico .palpite-alto {
+    background: #fdebd0;
+    color: #8a5a0b;
+}
+
+.historico .palpite-baixo {
+    background: #d6eaf8;
+    color: #1b4f72;
+}
+
+.historico .palpite-acerto {
+    background: #d4edda;
+    color: #155724;
+}
+
+@media (max-width: 480px) {
+    .grade {
+        gap: 3px;
+    }
+
+    .grade span {
+        font-size: 0.7rem;
+    }
+
+    .form-palpite input {
+        width: 100%;
+    }
 }

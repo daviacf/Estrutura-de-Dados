@@ -4,68 +4,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Torre de Hanói interativa: aprenda como funcionam as pilhas (LIFO).">
+    <title>Torre de Hanói</title>
+    <link rel="icon" type="image/png" href="../assets/icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="icon" type="image/x-icon" href="../assets/icon.png">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
-    <title>Torre de Hanói</title>
     <link rel="stylesheet" href="../styles/global.css">
     <link rel="stylesheet" href="../styles/hanoi.css">
 </head>
 
 <body>
-    <div id="game">
-        <header class="header full-width">
-            <a href="../index.html"><img src="../assets/Logo-upe-site.png" alt="Logo UPE" width="100"></a>
-            <!-- <div class="title">Bem-vindo ao site oficial!</div> -->
-            <nav class="nav-link">
-                <a href="../index.html">Início</a>
-                <a href="./binarysearch.html">Busca Binária</a>
-                <a href="#">Torre de Hanoi</a>
-                <a href="./campominado.html">Campo Minado</a>
-            </nav>
-        </header>
 
-        <main>
-            <h1 class="title">Torre de Hanói</h1>
+    <header class="header">
+        <a href="../index.html"><img src="../assets/Logo-upe-site.png" alt="Logo UPE" width="112" height="50"></a>
+        <nav class="nav-link" aria-label="Principal">
+            <a href="../index.html">Início</a>
+            <a href="./binarysearch.html">Busca Binária</a>
+            <a href="./torredehanoi.html" aria-current="page">Torre de Hanoi</a>
+            <a href="./campominado.html">Campo Minado</a>
+        </nav>
+    </header>
 
+    <main>
+        <section class="cartao">
+            <h1>Torre de Hanói</h1>
+            <p class="objetivo">
+                Mova todos os discos para a <strong>terceira torre</strong>. Clique em uma torre para pegar o disco
+                do topo e depois em outra para soltá-lo. Um disco nunca pode ficar sobre um disco menor.
+            </p>
 
-            <section>
-            <!-- Torres do jogo -->
-            <div class="towers">
-                <div class="tower" data-tower="1"></div>
-                <div class="tower" data-tower="2"></div>
-                <div class="tower" data-tower="3"></div>
+            <div class="controles">
+                <label for="num-discos">Discos:</label>
+                <select id="num-discos">
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5" selected>5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                </select>
+                <button id="reset" type="button">Reiniciar</button>
+                <button id="resolver" type="button" class="secundario">Ver solução</button>
             </div>
 
-            <p id="message"></p>
-            <p id="moves">Movimentos: 0</p>
-            <button id="reset">Reiniciar</button>
-        </section>
-        </main>
+            <!-- Torres do jogo: cada torre é uma pilha de discos -->
+            <div class="towers" id="towers">
+                <button type="button" class="tower" data-tower="0" aria-label="Torre 1"></button>
+                <button type="button" class="tower" data-tower="1" aria-label="Torre 2"></button>
+                <button type="button" class="tower" data-tower="2" aria-label="Torre 3"></button>
+            </div>
 
-        <footer>
-            <p>
-                &copy; 2024 SI UPE Surubim. Contato: 
-                <a href="https://www.linkedin.com/in/daviacf/" target="_blank">@daviacf</a> 
-                <a href="https://www.linkedin.com/in/victorraphaelleite/" target="_blank">@victorraphaelmilk</a>
+            <p id="message" class="mensagem" aria-live="polite"></p>
+            <p class="placar">
+                <span id="moves">Movimentos: 0</span>
+                <span id="minimo">Mínimo possível: 31</span>
             </p>
-        </footer>
-        
-    </div>
+            <p class="atalhos">Teclado: <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> escolhem as torres e <kbd>Esc</kbd> cancela a seleção.</p>
+        </section>
+    </main>
 
-    <div id="winModal" class="modal hidden">
-        <div class="modal-content">
-            <p>PARABÉNS, VOCÊ VENCEU</p>
-            <p id="finalMoves"></p>
-            <button id="closeModal">Fechar</button>
-        </div>
-    </div>
-    
+    <footer>
+        <p>
+            &copy; 2024 SI UPE Surubim. Contato:
+            <a href="https://www.linkedin.com/in/daviacf/" target="_blank" rel="noopener noreferrer">@daviacf</a>
+            <a href="https://www.linkedin.com/in/victorraphaelleite/" target="_blank" rel="noopener noreferrer">@victorraphaelmilk</a>
+        </p>
+    </footer>
+
+    <dialog id="winModal" class="modal vitoria" aria-labelledby="win-title">
+        <h2 id="win-title">PARABÉNS, VOCÊ VENCEU!</h2>
+        <p id="finalMoves"></p>
+        <p id="finalTip"></p>
+        <form method="dialog" class="modal-acoes">
+            <button type="button" id="closeModal">Jogar novamente</button>
+            <button class="secundario">Fechar</button>
+        </form>
+    </dialog>
 
     <script src="../scripts/hanoi.js"></script>
 </body>
-
-
 
 </html>

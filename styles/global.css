@@ -1,19 +1,57 @@
-/* global.css */
+/* ==========================================================
+   global.css — estilos compartilhados por todas as páginas
+   ========================================================== */
+
+:root {
+    --cor-primaria: #2980b9;
+    --cor-primaria-escura: #1f6391;
+    --cor-destaque: #f39c12;
+    --cor-header: #2c3e50;
+    --cor-fundo: #f4f4f9;
+    --cor-texto: #333;
+    --cor-texto-suave: #555;
+    --cor-sucesso: #1e8449;
+    --cor-erro: #c0392b;
+    --raio: 10px;
+    --sombra-cartao: 5px 5px 0 #000;
+}
+
+/* Sem isso, "width: 100%" + padding estoura a largura da tela no celular */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Layout em coluna: o rodapé fica no fim da página sem cobrir o conteúdo */
 body {
     margin: 0;
     padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     font-family: 'Inter', sans-serif;
-    background-color: #f4f4f9;
-    color: #333;
+    line-height: 1.5;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
 }
 
 a {
     text-decoration: none;
-    color: #2980b9;
+    color: var(--cor-primaria);
 }
 
 a:hover {
-    color: #f39c12;
+    color: var(--cor-destaque);
+}
+
+:focus-visible {
+    outline: 3px solid var(--cor-destaque);
+    outline-offset: 2px;
 }
 
 ul {
@@ -27,30 +65,43 @@ li {
 
 h1, h2, h3 {
     font-family: 'Cinzel', serif;
-    color: #333;
+    color: var(--cor-texto);
 }
 
+kbd {
+    display: inline-block;
+    min-width: 1.6em;
+    padding: 0 5px;
+    border: 1px solid #bbb;
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    background: #f7f7f7;
+    font-family: monospace;
+    font-size: 0.9em;
+    text-align: center;
+}
+
+/* ---------- Cabeçalho ---------- */
 header {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    background-color: #2c3e50;
+    gap: 10px 20px;
+    background-color: var(--cor-header);
     padding: 10px 20px;
     color: white;
 }
 
 header img {
+    display: block;
     height: 50px;
-}
-
-header .title {
-    font-size: 1.5rem;
-    font-weight: bold;
-    /* margin-left: 400px; */
+    width: auto; /* mantém a proporção original do logo */
 }
 
 .nav-link {
     display: flex;
+    flex-wrap: wrap;
     gap: 20px;
 }
 
@@ -60,19 +111,28 @@ header .title {
     transition: color 0.3s;
 }
 
-.nav-link a:hover {
-    color: #f39c12;
+.nav-link a:hover,
+.nav-link a[aria-current="page"] {
+    color: var(--cor-destaque);
 }
 
+.nav-link a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+/* ---------- Conteúdo ---------- */
 main {
-    padding: 20px;
+    flex: 1; /* ocupa o espaço livre e empurra o rodapé para baixo */
+    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
+    padding: 20px;
 }
 
 h1.h1 {
     font-size: 2.5rem;
-    color: #2980b9;
+    color: var(--cor-primaria);
     text-align: center;
     margin-bottom: 20px;
 }
@@ -80,7 +140,7 @@ h1.h1 {
 hr {
     border: none;
     height: 2px;
-    background-color: #2980b9;
+    background-color: var(--cor-primaria);
     margin: 10px 0;
 }
 
@@ -94,63 +154,216 @@ section p {
     line-height: 1.6;
 }
 
-section ol, ul {
+section ol,
+section ul {
     margin: 10px 0;
     padding-left: 20px;
 }
 
-section ol li, ul li {
+section li {
     font-size: 1.1rem;
     margin: 5px 0;
 }
 
-button {
-    background-color: #2980b9;
-    border: none;
+/* Cartão branco com sombra deslocada, usado nas páginas */
+.cartao {
+    background: white;
+    border-radius: var(--raio);
+    padding: 20px;
+    margin: 20px auto;
+    box-shadow: var(--sombra-cartao);
+    text-align: center;
+}
+
+.cartao h1 {
+    margin-top: 0;
+}
+
+/* Mensagens de status dos jogos */
+.mensagem {
+    min-height: 1.6em;
+    margin: 10px 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.mensagem.erro {
+    color: var(--cor-erro);
+}
+
+.mensagem.sucesso {
+    color: var(--cor-sucesso);
+}
+
+.mensagem.info {
+    color: var(--cor-primaria-escura);
+}
+
+/* ---------- Botões ---------- */
+button,
+.btn {
+    display: inline-block;
+    background-color: var(--cor-primaria);
+    border: 2px solid transparent;
     padding: 10px 20px;
     color: white;
+    font-family: inherit;
     font-size: 1.2rem;
+    line-height: 1.2;
     cursor: pointer;
     border-radius: 5px;
-    transition: background-color 0.3s;
+    transition: background-color 0.3s, color 0.3s, transform 0.1s;
 }
 
-button:hover {
-    background-color: #f39c12;
-}
-
-button a {
+button:hover,
+.btn:hover {
+    background-color: var(--cor-destaque);
     color: white;
 }
 
+button:active,
+.btn:active {
+    transform: translateY(1px);
+}
+
+button:disabled {
+    background-color: #95a5a6;
+    color: #eef1f2;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Variante com contorno, para ações secundárias */
+button.secundario {
+    background-color: white;
+    color: var(--cor-primaria-escura);
+    border-color: var(--cor-primaria);
+}
+
+button.secundario:hover {
+    background-color: var(--cor-primaria);
+    color: white;
+}
+
+button.secundario[aria-pressed="true"] {
+    background-color: var(--cor-destaque);
+    border-color: var(--cor-destaque);
+    color: white;
+}
+
+button.secundario:disabled {
+    background-color: #f2f2f2;
+    border-color: #c8c8c8;
+    color: #999;
+}
+
+/* ---------- Rodapé ---------- */
 footer {
-    background-color: #2c3e50;
+    background-color: var(--cor-header);
     color: white;
     text-align: center;
     padding: 10px;
-    position: fixed;
-    width: 100%;
-    bottom: 0;
+    margin-top: 30px;
 }
 
-.spacer {
-    padding-top: 12rem;
+footer p {
+    margin: 0.5em 0;
 }
 
-/* Responsividade */
+footer a {
+    color: #8cc8f2; /* contraste suficiente sobre o fundo escuro */
+}
+
+footer a:hover {
+    color: var(--cor-destaque);
+}
+
+/* ---------- Modal (elemento <dialog>) ---------- */
+.modal {
+    width: 90%;
+    max-width: 420px;
+    padding: 24px;
+    border: none;
+    border-radius: var(--raio);
+    background: white;
+    color: var(--cor-texto);
+    text-align: center;
+    box-shadow: 8px 8px 0 #000;
+}
+
+.modal::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.modal[open] {
+    animation: modal-entrada 0.25s ease-out;
+}
+
+.modal h2 {
+    margin-top: 0;
+    color: inherit;
+}
+
+.modal p {
+    font-size: 1.1rem;
+}
+
+.modal.vitoria {
+    background: #d4edda;
+    color: #155724;
+}
+
+.modal.derrota {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.modal-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+@keyframes modal-entrada {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Texto lido apenas por leitores de tela */
+.visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ---------- Responsividade ---------- */
 @media (max-width: 768px) {
     header {
-        flex-direction: column;
+        justify-content: center;
         text-align: center;
     }
 
     .nav-link {
-        flex-direction: column;
-        gap: 10px;
+        justify-content: center;
+        gap: 8px 16px;
     }
 
-    .title {
-        font-size: 1.2rem;
+    .nav-link a {
+        font-size: 1rem;
     }
 
     main {
@@ -158,29 +371,52 @@ footer {
     }
 
     h1.h1 {
-        font-size: 1.5rem;
+        font-size: 1.8rem;
     }
 
     section h2 {
         font-size: 1.3rem;
     }
 
-    button {
-        font-size: 0.9rem;
-        padding: 6px 12px;
+    section p {
+        font-size: 1.05rem;
+    }
+
+    button,
+    .btn {
+        font-size: 1rem;
+        padding: 8px 14px;
+    }
+
+    .cartao {
+        padding: 15px;
     }
 }
 
 @media (max-width: 480px) {
     header img {
-        height: 30px;
+        height: 36px;
     }
 
-    h1.h1, section h2 {
+    h1.h1 {
+        font-size: 1.5rem;
+    }
+
+    section h2 {
         font-size: 1.2rem;
     }
+}
 
-    .nav-link {
-        gap: 8px;
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
